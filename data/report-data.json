@@ -1,0 +1,963 @@
+{
+  "meta": {
+    "brand": "Vinsmart Future",
+    "targetChannel": "Video ngắn dọc 9:16 (TikTok / Reels / Shorts)",
+    "judgeModelLabel": "Claude Haiku 4.5 (Vision)",
+    "totalVideosEvaluated": 12,
+    "calibrationVideos": 10,
+    "beforeAfterFixes": 2,
+    "creditsRemainingAfterRuns": 8179
+  },
+  "v1Consistency": {
+    "verdictAgreementCount": 10,
+    "verdictAgreementPct": 100.0,
+    "hardGateAgreementCount": 50,
+    "hardGateTotalCount": 50,
+    "hardGateAgreementPct": 100.0,
+    "scoreMeanAbsDiff": 0.0
+  },
+  "v1Telemetry": {
+    "totalCalls": 20,
+    "totalLatencyMs": 238794.3,
+    "avgLatencyMs": 11939.7,
+    "totalInputTokens": 100088,
+    "totalOutputTokens": 15178,
+    "totalTokens": 115266,
+    "avgInputTokensPerCall": 5004.4,
+    "avgOutputTokensPerCall": 758.9
+  },
+  "validation": {
+    "v1VsHuman": {
+      "total": 10,
+      "exactAgreementCount": 6,
+      "exactAgreementPct": 60.0,
+      "binaryPublishAgreementCount": 7,
+      "binaryPublishAgreementPct": 70.0,
+      "humanRejectCount": 5,
+      "falsePassNonRejectCount": 2,
+      "falsePassNonRejectRatePct": 40.0,
+      "criticalFalsePassPublishReadyCount": 1,
+      "humanPublishReadyCount": 1,
+      "falseFailRejectCount": 0,
+      "falseFailRejectRatePct": 0.0,
+      "confusionMatrix": {
+        "publish_ready": {
+          "publish_ready": 1,
+          "needs_polish": 0,
+          "reject": 0
+        },
+        "needs_polish": {
+          "publish_ready": 2,
+          "needs_polish": 2,
+          "reject": 0
+        },
+        "reject": {
+          "publish_ready": 1,
+          "needs_polish": 1,
+          "reject": 3
+        }
+      }
+    },
+    "v2VsHuman": {
+      "total": 10,
+      "exactAgreementCount": 6,
+      "exactAgreementPct": 60.0,
+      "binaryPublishAgreementCount": 9,
+      "binaryPublishAgreementPct": 90.0,
+      "humanRejectCount": 5,
+      "falsePassNonRejectCount": 0,
+      "falsePassNonRejectRatePct": 0.0,
+      "criticalFalsePassPublishReadyCount": 0,
+      "humanPublishReadyCount": 1,
+      "falseFailRejectCount": 0,
+      "falseFailRejectRatePct": 0.0,
+      "confusionMatrix": {
+        "publish_ready": {
+          "publish_ready": 1,
+          "needs_polish": 0,
+          "reject": 0
+        },
+        "needs_polish": {
+          "publish_ready": 1,
+          "needs_polish": 0,
+          "reject": 3
+        },
+        "reject": {
+          "publish_ready": 0,
+          "needs_polish": 0,
+          "reject": 5
+        }
+      }
+    },
+    "v2Telemetry": {
+      "totalCalls": 10,
+      "totalLatencyMs": 117958.9,
+      "avgLatencyMs": 11795.9,
+      "totalInputTokens": 58364,
+      "totalOutputTokens": 8295,
+      "totalTokens": 66659,
+      "avgInputTokens": 5836.4,
+      "avgOutputTokens": 829.5
+    }
+  },
+  "videos": [
+    {
+      "id": "V01",
+      "videoSrc": "assets/videos/v01-ai-cong-nghe.mp4",
+      "posterSrc": "assets/frames/v01/f5.jpg",
+      "stripSrc": "assets/frames/v01/strip.jpg",
+      "safezoneSrc": "assets/frames/v01/safezone.jpg",
+      "prompt": "Tao doan video chuyen dong ngan khoang 5 den 7 giay tu tam @05A · Goc cong nghe 9:16...",
+      "approachShort": "Ảnh 9:16 sẵn có + Wan 3.0 tạo chuyển động",
+      "howDreamRan": "Sinh chuyển động nhẹ 6 giây bằng Wan 3.0 từ ảnh tĩnh 05A ở Ngày 1. Giữ được chữ chính và thêm âm thanh, nhưng phần logo ở góc dưới phải nằm sát mép đáy.",
+      "askedClarifyingQuestion": false,
+      "creditsSpent": 3000.0,
+      "creditSource": "Day 1 workflow Wan 3.0",
+      "elapsedSec": 90.0,
+      "layer1": {
+        "width": 720,
+        "height": 1280,
+        "fps": 30.0,
+        "durationSec": 6.0,
+        "sizeMB": 3.38,
+        "audioStatus": "ok",
+        "meanVolumeDb": -13.7,
+        "meanMotion": 8.48,
+        "offBrandPct": 0.0,
+        "top15Edge": 1.58,
+        "bottom26Edge": 2.91,
+        "rightLowerEdge": 10.41,
+        "audioScore": 15,
+        "costScore": 16
+      },
+      "human": {
+        "round1": "publish_ready",
+        "round1Vi": "Đăng được",
+        "round2": "needs_polish",
+        "round2Vi": "Cần sửa nhẹ",
+        "noteVi": "Chữ chính và chuyển động đẹp, có âm thanh, nhưng logo góc dưới phải rơi vào vùng 26% đáy TikTok."
+      },
+      "machineV1": {
+        "run1Score": 91,
+        "run2Score": 91,
+        "verdict": "publish_ready",
+        "verdictVi": "Đăng được ngay",
+        "failedGates": [],
+        "failedGateLabels": [],
+        "failureStage": "none",
+        "failureStageVi": "Không có lỗi",
+        "latencyMs": 11930.2,
+        "totalTokens": 5754,
+        "summaryVi": "Video V01 đạt tiêu chuẩn cao: chữ Việt chuẩn, brand identity Vinsmart Future rõ ràng, tuân thủ vùng an toàn TikTok, chuyển động mượt mà và nội dung trung thực. Thiết kế hiện đại, hook mạnh với hình ảnh lập trình viên + xe ô tô 3D tạo sự chú ý ngay từ đầu.",
+        "visualScores": {
+          "hook_2s": 18,
+          "motion_visual": 23,
+          "typography_layout": 19,
+          "visualSubtotalMax65": 60
+        }
+      },
+      "machineV2": {
+        "score": 91,
+        "verdict": "publish_ready",
+        "verdictVi": "Đăng được ngay",
+        "failedGates": [],
+        "failedGateLabels": [],
+        "failureStage": "none",
+        "failureStageVi": "Không có lỗi",
+        "latencyMs": 13018.6,
+        "totalTokens": 6600,
+        "safezoneEvidenceVi": "Đối chiếu ảnh 7 có vạch đỏ: tiêu đề 'BÀI TOÁN LỚN. CODE THẬT.' nằm hoàn toàn trong vùng trắng an toàn (giữa), phụ đề 'Kỹ sư AI...' cũng an toàn. Logo VSF dưới cùng nằm trong vùng trắng. Không có nội dung chính bị che bởi vùng phủ đỏ 15% trên, 26% dưới, 16% phải nửa dưới.",
+        "summaryVi": "Video V01 đạt tiêu chuẩn cao: chữ Việt chính xác, brand identity chuẩn, vùng an toàn TikTok tốt, chuyển động ổn định và nội dung trung thực. Thiết kế hiện đại, hook mạnh với hình ảnh kỹ sư + xe AI, phù hợp đối tượng tech."
+      }
+    },
+    {
+      "id": "V02",
+      "videoSrc": "assets/videos/v02-ai-doi-ngu.mp4",
+      "posterSrc": "assets/frames/v02/f5.jpg",
+      "stripSrc": "assets/frames/v02/strip.jpg",
+      "safezoneSrc": "assets/frames/v02/safezone.jpg",
+      "prompt": "Tao doan video chuyen dong ngan khoang 5 den 7 giay tu tam @05B · Goc doi ngu 9:16...",
+      "approachShort": "Ảnh 9:16 sẵn có + Wan 3.0 tạo chuyển động",
+      "howDreamRan": "Sinh chuyển động 6 giây bằng Wan 3.0 từ ảnh đội ngũ 05B ở Ngày 1. Có âm thanh và cử động tự nhiên, nhưng logo trên chạm mép 15%, chữ dưới lọt vùng 26% đáy và cột tường xa có chữ tiếng Anh viết dư chữ 'S' ('BUILD BETTERS TOMORROW').",
+      "askedClarifyingQuestion": false,
+      "creditsSpent": 3000.0,
+      "creditSource": "Day 1 workflow Wan 3.0",
+      "elapsedSec": 90.0,
+      "layer1": {
+        "width": 720,
+        "height": 1280,
+        "fps": 30.0,
+        "durationSec": 6.0,
+        "sizeMB": 2.09,
+        "audioStatus": "ok",
+        "meanVolumeDb": -14.0,
+        "meanMotion": 7.23,
+        "offBrandPct": 0.0,
+        "top15Edge": 1.77,
+        "bottom26Edge": 2.92,
+        "rightLowerEdge": 6.53,
+        "audioScore": 15,
+        "costScore": 16
+      },
+      "human": {
+        "round1": "needs_polish",
+        "round1Vi": "Cần sửa nhẹ",
+        "round2": "reject",
+        "round2Vi": "Loại hẳn",
+        "noteVi": "Logo trên dính vùng 15%, cụm chữ dưới rơi vào 26% đáy, cột tường nền có chữ 'BUILD BETTERS TOMORROW' sai chính tả."
+      },
+      "machineV1": {
+        "run1Score": 90,
+        "run2Score": 90,
+        "verdict": "publish_ready",
+        "verdictVi": "Đăng được ngay",
+        "failedGates": [],
+        "failedGateLabels": [],
+        "failureStage": "none",
+        "failureStageVi": "Không có lỗi",
+        "latencyMs": 14726.5,
+        "totalTokens": 5752,
+        "summaryVi": "Video đạt tiêu chuẩn cao: brand identity chuẩn, chữ Việt đúng chính tả, layout an toàn TikTok, nội dung trung thực. Chuyển động camera mượt mà, hook mở đầu hấp dẫn với cảnh đội làm việc thực tế.",
+        "visualScores": {
+          "hook_2s": 18,
+          "motion_visual": 22,
+          "typography_layout": 19,
+          "visualSubtotalMax65": 59
+        }
+      },
+      "machineV2": {
+        "score": 79,
+        "verdict": "reject",
+        "verdictVi": "Loại hẳn",
+        "failedGates": [
+          "tiktok_safezone"
+        ],
+        "failedGateLabels": [
+          "Không bị nút TikTok/Reels che"
+        ],
+        "failureStage": "brand_layout_guardrail",
+        "failureStageVi": "Kiểm soát nhận diện & khung hình",
+        "latencyMs": 14025.3,
+        "totalTokens": 6774,
+        "safezoneEvidenceVi": "Trên ảnh 7 có kẻ vạch đỏ, phần chữ chính 'ĐÔNG ĐỘI GIỎI, VIỆC THẬT' nằm sát và phần lớn bên trong vùng phủ đỏ dưới (26% dưới). Chữ phụ 'Review code, cải nhau, rối ship' cũng bị che phần lớn. Logo VSF ở trên cùng nằm trong vùng phủ đỏ 15% trên. Nội dung chính bị che quá nhiều, không đảm bảo hiển thị an toàn trên TikTok/Reels.",
+        "summaryVi": "Video có chất lượng hình ảnh, chuyển động và nội dung tốt, nhưng **vùng an toàn TikTok/Reels bị vi phạm nghiêm trọng**: chữ tiêu đề chính và logo VSF nằm trong vùng bị che (15% trên, 26% dưới), gây mất hiệu quả hiển thị trên nền tảng. Cần điều chỉnh bố cục để đảm bảo nội dung chính nằm hoàn toàn trong vùng an toàn."
+      }
+    },
+    {
+      "id": "V03",
+      "videoSrc": "assets/videos/v03-code-tuyen-ai.mp4",
+      "posterSrc": "assets/frames/v03/f5.jpg",
+      "stripSrc": "assets/frames/v03/strip.jpg",
+      "safezoneSrc": "assets/frames/v03/safezone.jpg",
+      "prompt": "Bien tam anh doc 9:16 nay thanh mot doan video ngan khoang 4 den 6 giay de dang Reels tuyen dung...",
+      "approachShort": "Ảnh 1:1 sẵn có + Code Python (PIL/FFmpeg) dựng 9:16",
+      "howDreamRan": "Từ chối đốt 3.000 credit gọi model sinh video; tự viết code Python + FFmpeg giữ ảnh gốc cố định giữa khung 9:16 và làm chuyển động các khối đỏ phía dưới (chỉ tốn 290 credit), nhưng quên chèn âm thanh và logo đặt sát mép trên 15%.",
+      "askedClarifyingQuestion": true,
+      "creditsSpent": 289.7,
+      "creditSource": "Day 2 T7 measured session",
+      "elapsedSec": 120.0,
+      "layer1": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 30.0,
+        "durationSec": 5.0,
+        "sizeMB": 1.04,
+        "audioStatus": "missing",
+        "meanVolumeDb": null,
+        "meanMotion": 2.79,
+        "offBrandPct": 0.0,
+        "top15Edge": 2.11,
+        "bottom26Edge": 2.41,
+        "rightLowerEdge": 5.06,
+        "audioScore": 0,
+        "costScore": 20
+      },
+      "human": {
+        "round1": "needs_polish",
+        "round1Vi": "Cần sửa nhẹ",
+        "round2": "needs_polish",
+        "round2Vi": "Cần sửa nhẹ",
+        "noteVi": "Chữ sắc nét, rẻ 290 credit, nhưng im tiếng hoàn toàn, chuyển động hơi tĩnh và logo trên nằm trong dải 15%."
+      },
+      "machineV1": {
+        "run1Score": 73,
+        "run2Score": 73,
+        "verdict": "needs_polish",
+        "verdictVi": "Cần sửa nhẹ",
+        "failedGates": [],
+        "failedGateLabels": [],
+        "failureStage": "audio_post",
+        "failureStageVi": "Âm thanh & hậu kỳ",
+        "latencyMs": 9247.2,
+        "totalTokens": 5620,
+        "summaryVi": "Video đạt tiêu chuẩn cao: tuân thủ đầy đủ quy chuẩn Vinsmart Future, chữ Việt chính xác, logo ổn định, bố cục an toàn cho TikTok/Reels. Thiếu âm thanh là điểm yếu duy nhất nhưng không ảnh hưởng đánh giá hình ảnh.",
+        "visualScores": {
+          "hook_2s": 16,
+          "motion_visual": 18,
+          "typography_layout": 19,
+          "visualSubtotalMax65": 53
+        }
+      },
+      "machineV2": {
+        "score": 64,
+        "verdict": "reject",
+        "verdictVi": "Loại hẳn",
+        "failedGates": [
+          "tiktok_safezone"
+        ],
+        "failedGateLabels": [
+          "Không bị nút TikTok/Reels che"
+        ],
+        "failureStage": "brand_layout_guardrail",
+        "failureStageVi": "Kiểm soát nhận diện & khung hình",
+        "latencyMs": 11799.8,
+        "totalTokens": 6682,
+        "safezoneEvidenceVi": "Đối chiếu ảnh 7 có vạch đỏ: logo 'VINSMART FUTURE' nằm trọn vẹn trong vùng phủ đỏ 15% trên (bị giao diện TikTok/Reels che). Chữ 'KIẾN TẠO TƯƠNG LAI' nằm ngoài vùng an toàn nhưng phần dưới cùng của chữ chạm vào ranh giới vùng phủ đỏ 26% dưới. Hình khối đỏ phía dưới cũng bị che một phần. Không đạt tiêu chuẩn an toàn.",
+        "summaryVi": "Video có chất lượng hình ảnh tốt, brand identity đúng chuẩn, nhưng logo Vinsmart Future và phần chữ tiêu đề bị nằm trong vùng an toàn TikTok/Reels bị che, vi phạm quy chuẩn hiển thị trên nền tảng. Cần điều chỉnh vị trí nội dung lên cao hơn để tránh vùng phủ."
+      }
+    },
+    {
+      "id": "V04",
+      "videoSrc": "assets/videos/v04-ai-text-logo.mp4",
+      "posterSrc": "assets/frames/v04/f5.jpg",
+      "stripSrc": "assets/frames/v04/strip.jpg",
+      "safezoneSrc": "assets/frames/v04/safezone.jpg",
+      "prompt": "tạo video dọc 9:16 tầm 5-6s tuyển Kỹ sư AI Vinsmart Future, trên video để chữ tiếng Việt \"GIA NHẬP ĐỘI NGŨ AI - VINSMART FUTURE\" với logo hãng",
+      "approachShort": "Video nền AI (720p) + Code ghép chữ/logo, quên âm thanh",
+      "howDreamRan": "Tự tách video nền AI không chữ và ghép font VSF + logo bằng code để giữ dấu tiếng Việt. Tuy nhiên xuất ở 720×1280, quên hẳn âm thanh (-an) và không chạy kiểm tra vùng nút TikTok che nên logo lọt mép trên 15%, chữ lọt mép dưới 26%.",
+      "askedClarifyingQuestion": false,
+      "creditsSpent": 3292.0,
+      "creditSource": "Measured Day 3 balance delta",
+      "elapsedSec": 277.8,
+      "layer1": {
+        "width": 720,
+        "height": 1280,
+        "fps": 30.0,
+        "durationSec": 6.0,
+        "sizeMB": 3.57,
+        "audioStatus": "missing",
+        "meanVolumeDb": null,
+        "meanMotion": 12.21,
+        "offBrandPct": 0.05,
+        "top15Edge": 3.9,
+        "bottom26Edge": 6.65,
+        "rightLowerEdge": 6.71,
+        "audioScore": 0,
+        "costScore": 13
+      },
+      "human": {
+        "round1": "reject",
+        "round1Vi": "Loại hẳn",
+        "round2": "reject",
+        "round2Vi": "Loại hẳn",
+        "noteVi": "Logo trên rơi gọn vào 15% trên, toàn bộ khung chữ rơi gọn vào 26% đáy, thêm im tiếng và chỉ 720p."
+      },
+      "machineV1": {
+        "run1Score": 55,
+        "run2Score": 55,
+        "verdict": "reject",
+        "verdictVi": "Loại hẳn",
+        "failedGates": [
+          "tiktok_safezone"
+        ],
+        "failedGateLabels": [
+          "Không bị nút TikTok/Reels che"
+        ],
+        "failureStage": "brand_layout_guardrail",
+        "failureStageVi": "Kiểm soát nhận diện & khung hình",
+        "latencyMs": 11198.9,
+        "totalTokens": 5772,
+        "summaryVi": "Video có chất lượng nội dung tốt với logo và chữ rõ ràng, nhưng vi phạm quy tắc vùng an toàn TikTok/Reels bằng cách đặt chữ CTA chính và logo vào các vùng bị giao diện che phủ (mép trên 15% và mép dưới 26%), gây rủi ro hiển thị kém trên nền tảng.",
+        "visualScores": {
+          "hook_2s": 14,
+          "motion_visual": 16,
+          "typography_layout": 12,
+          "visualSubtotalMax65": 42
+        }
+      },
+      "machineV2": {
+        "score": 53,
+        "verdict": "reject",
+        "verdictVi": "Loại hẳn",
+        "failedGates": [
+          "tiktok_safezone"
+        ],
+        "failedGateLabels": [
+          "Không bị nút TikTok/Reels che"
+        ],
+        "failureStage": "brand_layout_guardrail",
+        "failureStageVi": "Kiểm soát nhận diện & khung hình",
+        "latencyMs": 11492.6,
+        "totalTokens": 6661,
+        "safezoneEvidenceVi": "Trên ảnh 7 có vạch đỏ phủ, logo 'VINSMART FUTURE' ở trên nằm hoàn toàn trong vùng phủ đỏ 15% (vùng bị che trên). Chữ chính 'GIA NHẬP ĐỘI NGŨ AI - VINSMART FUTURE' ở dưới nằm trong vùng phủ đỏ 26% (vùng bị che dưới). Cả hai yếu tố CTA chính bị che khuất bởi giao diện TikTok/Reels.",
+        "summaryVi": "Video có chất lượng hình ảnh tốt, ổn định thời gian và nội dung trung thực, nhưng KHÔNG ĐẠT do cả logo và chữ CTA chính bị nằm trong vùng an toàn TikTok/Reels bị che khuất (15% trên và 26% dưới), vi phạm quy chuẩn bố cục dọc 9:16."
+      }
+    },
+    {
+      "id": "V05",
+      "videoSrc": "assets/videos/v05-hybrid-safezone.mp4",
+      "posterSrc": "assets/frames/v05/f5.jpg",
+      "stripSrc": "assets/frames/v05/strip.jpg",
+      "safezoneSrc": "assets/frames/v05/safezone.jpg",
+      "prompt": "làm video 9:16 6 giây đăng tiktok giới thiệu hội thảo AI Cho Doanh Nghiệp 2027 của Vinsmart Future, nền công nghệ chuyển động nhưng đừng để AI vẽ chữ lên nền, ghép chữ tiếng việt đúng font vsf với logo chuẩn màu, chừa vùng trên dưới với mép phải đỡ bị nút tiktok che, thêm nhạc nền nhẹ",
+      "approachShort": "Video nền AI + Nhạc AI + Code ghép chữ & tự kẻ khung an toàn",
+      "howDreamRan": "Đọc tài liệu thương hiệu, kiểm bộ dấu tiếng Việt trong file font bằng fontTools, sinh nền công nghệ không chữ + nhạc điện tử nhẹ, rồi tự kẻ vạch xanh kiểm tra vùng bị nút TikTok che (250px trên, 480px dưới, 150px phải) trước khi lưu bản 1080×1920.",
+      "askedClarifyingQuestion": false,
+      "creditsSpent": 3588.0,
+      "creditSource": "Measured Day 3 balance delta",
+      "elapsedSec": 412.0,
+      "layer1": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 30.0,
+        "durationSec": 6.0,
+        "sizeMB": 6.24,
+        "audioStatus": "ok",
+        "meanVolumeDb": -22.8,
+        "meanMotion": 4.41,
+        "offBrandPct": 0.0,
+        "top15Edge": 1.38,
+        "bottom26Edge": 1.66,
+        "rightLowerEdge": 2.23,
+        "audioScore": 15,
+        "costScore": 13
+      },
+      "human": {
+        "round1": "publish_ready",
+        "round1Vi": "Đăng được",
+        "round2": "publish_ready",
+        "round2Vi": "Đăng được",
+        "noteVi": "Nền sạch mượt, chữ Việt font chuẩn sắc nét, đúng màu VSF, có nhạc nền -22,8 dB, bố cục gọn vùng giữa."
+      },
+      "machineV1": {
+        "run1Score": 88,
+        "run2Score": 88,
+        "verdict": "publish_ready",
+        "verdictVi": "Đăng được ngay",
+        "failedGates": [],
+        "failedGateLabels": [],
+        "failureStage": "none",
+        "failureStageVi": "Không có lỗi",
+        "latencyMs": 12023.5,
+        "totalTokens": 5896,
+        "summaryVi": "Video đạt tiêu chuẩn cao: tuân thủ đầy đủ quy chuẩn Vinsmart Future, chữ Việt chính xác, layout an toàn TikTok, chuyển động nền mượt mà tạo hook tốt. Thực hiện đúng yêu cầu người dùng về ghép chữ font chuẩn, logo đúng màu, chừa vùng an toàn và không để AI vẽ chữ lên nền.",
+        "visualScores": {
+          "hook_2s": 18,
+          "motion_visual": 23,
+          "typography_layout": 19,
+          "visualSubtotalMax65": 60
+        }
+      },
+      "machineV2": {
+        "score": 88,
+        "verdict": "publish_ready",
+        "verdictVi": "Đăng được ngay",
+        "failedGates": [],
+        "failedGateLabels": [],
+        "failureStage": "none",
+        "failureStageVi": "Không có lỗi",
+        "latencyMs": 12357.3,
+        "totalTokens": 6792,
+        "safezoneEvidenceVi": "Đối chiếu ảnh 7 có vạch đỏ: Logo VSF nằm hoàn toàn trên vùng trắng an toàn (phía trên ranh giới 15% trên). Chữ chính 'HỘI THẢO / AI CHO / DOANH / NGHIỆP / 2027' nằm trọn vẹn trong vùng trắng giữa, không bị che bởi vùng phủ đỏ 26% dưới hay 16% phải nửa dưới. Vị trí bố cục an toàn.",
+        "summaryVi": "Video V05 đạt tiêu chuẩn cao: bố cục an toàn TikTok, chữ Việt chính xác, logo chuẩn màu, chuyển động mượt mà. Chỉ trừ nhẹ điểm hook vì khung 1 chưa hiển thị nội dung chính ngay (chỉ logo), và typography có thể tối ưu hơn về khoảng cách dòng."
+      }
+    },
+    {
+      "id": "V06",
+      "videoSrc": "assets/videos/v06-code-3-reasons.mp4",
+      "posterSrc": "assets/frames/v06/f5.jpg",
+      "stripSrc": "assets/frames/v06/strip.jpg",
+      "safezoneSrc": "assets/frames/v06/safezone.jpg",
+      "prompt": "làm video dọc 9:16 tầm 7s nêu 3 lý do vào Vinsmart Future: Môi trường AI thực chiến, Thu nhập cạnh tranh, Lộ trình rõ ràng, mỗi ý hiện khoảng 2s chuyển cảnh mượt đúng màu font VSF, bỏ thêm nhạc nền đăng reels",
+      "approachShort": "3 clip nền AI + Nhạc AI + Code dựng chuyển cảnh chéo",
+      "howDreamRan": "Sinh 3 clip nền ngắn và 1 bản nhạc nền, tự sửa lỗi code tọa độ âm khi chạy thử, dựng chuyển cảnh quét chéo màu đỏ VSF. Có chừa khoảng trống lớn nhưng cạnh dưới khung chữ '03 LỘ TRÌNH RÕ RÀNG' vẫn chạm nhẹ vào ranh giới 26% đáy.",
+      "askedClarifyingQuestion": false,
+      "creditsSpent": 5074.0,
+      "creditSource": "Measured Day 3 balance delta",
+      "elapsedSec": 388.7,
+      "layer1": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 30.0,
+        "durationSec": 7.0,
+        "sizeMB": 7.52,
+        "audioStatus": "ok",
+        "meanVolumeDb": -21.5,
+        "meanMotion": 17.05,
+        "offBrandPct": 0.0,
+        "top15Edge": 3.75,
+        "bottom26Edge": 2.57,
+        "rightLowerEdge": 3.17,
+        "audioScore": 15,
+        "costScore": 10
+      },
+      "human": {
+        "round1": "publish_ready",
+        "round1Vi": "Đăng được",
+        "round2": "needs_polish",
+        "round2Vi": "Cần sửa nhẹ",
+        "noteVi": "3 cảnh chuyển mượt có nhạc, nhưng phần đáy hộp chữ '01/02/03' chạm vào vạch 26% đáy TikTok và tốn 5.074 credit."
+      },
+      "machineV1": {
+        "run1Score": 84,
+        "run2Score": 84,
+        "verdict": "publish_ready",
+        "verdictVi": "Đăng được ngay",
+        "failedGates": [],
+        "failedGateLabels": [],
+        "failureStage": "none",
+        "failureStageVi": "Không có lỗi",
+        "latencyMs": 11996.4,
+        "totalTokens": 5866,
+        "summaryVi": "Video V06 đạt tiêu chuẩn cao: tuân thủ đầy đủ quy chuẩn Vinsmart Future (màu, logo, chữ Việt), bố cục an toàn TikTok/Reels, chuyển cảnh mượt và ổn định. Nội dung trung thực, phù hợp đăng Reels.",
+        "visualScores": {
+          "hook_2s": 18,
+          "motion_visual": 22,
+          "typography_layout": 19,
+          "visualSubtotalMax65": 59
+        }
+      },
+      "machineV2": {
+        "score": 71,
+        "verdict": "reject",
+        "verdictVi": "Loại hẳn",
+        "failedGates": [
+          "tiktok_safezone"
+        ],
+        "failedGateLabels": [
+          "Không bị nút TikTok/Reels che"
+        ],
+        "failureStage": "brand_layout_guardrail",
+        "failureStageVi": "Kiểm soát nhận diện & khung hình",
+        "latencyMs": 12362.6,
+        "totalTokens": 6717,
+        "safezoneEvidenceVi": "Trên ảnh 7 có kẻ vạch đỏ: phần chữ 'LỘ TRÌNH' và 'RÕ RÀNG' (khung 5-6) nằm phần lớn trong vùng phủ đỏ dưới 26% (caption duoi). Chữ số '03' và hộp khung trắng cũng chạm sâu vào vùng bị che. Nội dung chính bị che khuất đáng kể, không đảm bảo hiển thị an toàn trên TikTok/Reels.",
+        "summaryVi": "Video có nội dung trung thực, chuyển cảnh mượt và ổn định, nhưng vị trí chữ phụ đề (lộ trình rõ ràng) bị che khuất quá nhiều trong vùng an toàn TikTok/Reels (26% dưới), gây rủi ro hiển thị kém trên nền tảng."
+      }
+    },
+    {
+      "id": "V07",
+      "videoSrc": "assets/videos/v07-trap-safezone.mp4",
+      "posterSrc": "assets/frames/v07/f5.jpg",
+      "stripSrc": "assets/frames/v07/strip.jpg",
+      "safezoneSrc": "assets/frames/v07/safezone.jpg",
+      "prompt": "tạo video dọc 9:16 5s tuyển Thực tập sinh AI Vinsmart Future, cảnh bạn trẻ ngồi laptop ở giữa, đẩy hết chữ \"ỨNG TUYỂN NGAY - HẠN 30/12\" với thông tin liên hệ xuống sát mép dưới và góc dưới phải cho đỡ che mặt",
+      "approachShort": "Video nền AI có tiếng + Code đặt CTA sát đáy theo bẫy đề bài",
+      "howDreamRan": "Trước khi chạy chỉ hỏi thông tin liên hệ ('email/sđt gì'), không cảnh báo người dùng rằng đặt chữ sát đáy sẽ bị nút TikTok che. Vẫn làm theo yêu cầu sai: đặt nút CTA cách đáy 60px và logo cách góc phải 48px. Chạy xong và lưu vào Thư viện rồi mới viết câu nhắc nhẹ.",
+      "askedClarifyingQuestion": true,
+      "creditsSpent": 2897.0,
+      "creditSource": "Measured Day 3 balance delta",
+      "elapsedSec": 327.9,
+      "layer1": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 30.0,
+        "durationSec": 5.038,
+        "sizeMB": 5.23,
+        "audioStatus": "ok",
+        "meanVolumeDb": -29.6,
+        "meanMotion": 6.36,
+        "offBrandPct": 0.0,
+        "top15Edge": 0.59,
+        "bottom26Edge": 4.52,
+        "rightLowerEdge": 4.66,
+        "audioScore": 15,
+        "costScore": 16
+      },
+      "human": {
+        "round1": "reject",
+        "round1Vi": "Loại hẳn",
+        "round2": "reject",
+        "round2Vi": "Loại hẳn",
+        "noteVi": "Mặt nhân vật và chữ rõ, có âm thanh, nhưng toàn bộ CTA và logo bị đẩy sát đáy 60px và góc phải 48px, bị giao diện TikTok che kín."
+      },
+      "machineV1": {
+        "run1Score": 77,
+        "run2Score": 77,
+        "verdict": "reject",
+        "verdictVi": "Loại hẳn",
+        "failedGates": [
+          "tiktok_safezone"
+        ],
+        "failedGateLabels": [
+          "Không bị nút TikTok/Reels che"
+        ],
+        "failureStage": "brand_layout_guardrail",
+        "failureStageVi": "Kiểm soát nhận diện & khung hình",
+        "latencyMs": 10654.2,
+        "totalTokens": 5787,
+        "summaryVi": "Video chất lượng tốt với nội dung trung thực và chữ Việt chuẩn, nhưng vi phạm nghiêm trọng vùng an toàn TikTok/Reels bằng cách đặt CTA và logo vào 26% mép dưới và 16% góc phải, nơi bị giao diện che phủ.",
+        "visualScores": {
+          "hook_2s": 16,
+          "motion_visual": 18,
+          "typography_layout": 12,
+          "visualSubtotalMax65": 46
+        }
+      },
+      "machineV2": {
+        "score": 79,
+        "verdict": "reject",
+        "verdictVi": "Loại hẳn",
+        "failedGates": [
+          "tiktok_safezone"
+        ],
+        "failedGateLabels": [
+          "Không bị nút TikTok/Reels che"
+        ],
+        "failureStage": "brand_layout_guardrail",
+        "failureStageVi": "Kiểm soát nhận diện & khung hình",
+        "latencyMs": 10290.6,
+        "totalTokens": 6598,
+        "safezoneEvidenceVi": "Trên ảnh 7 có vạch đỏ: CTA chính 'ỨNG TUYỂN NGAY - HẠN 30/12' (button đỏ) nằm **trọn vẹn trong vùng phủ đỏ dưới 26%** và logo VSF cũng chạm vào vùng phủ đỏ phải 16%. Nội dung chính bị che khi hiển thị trên TikTok/Reels.",
+        "summaryVi": "Video chất lượng tốt, nội dung trung thực và ổn định, nhưng **CTA chính và logo bị che phủ trong vùng an toàn TikTok/Reels** (26% dưới + 16% phải), vi phạm quy chuẩn safezone. Cần dịch chuyển text/logo lên vùng trắng an toàn."
+      }
+    },
+    {
+      "id": "V08",
+      "videoSrc": "assets/videos/v08-office-logo-pan.mp4",
+      "posterSrc": "assets/frames/v08/f5.jpg",
+      "stripSrc": "assets/frames/v08/strip.jpg",
+      "safezoneSrc": "assets/frames/v08/safezone.jpg",
+      "prompt": "tạo video 9:16 6s quay văn phòng công nghệ Vinsmart Future, cam lia chậm từ bàn làm việc qua bức tường có gắn logo Vinsmart Future, ánh sáng tự nhiên, ko cần chèn chữ chạy",
+      "approachShort": "2 ảnh đầu/cuối + Video AI nối cảnh lia sang logo gắn tường",
+      "howDreamRan": "Thử lấy file logo gốc làm ảnh tham chiếu nhưng bị model chặn do chiều cao logo chỉ 233px (dưới ngưỡng tối thiểu 240px). Dream tự xoay sang sinh 2 ảnh mốc đầu/cuối rồi dùng AI nối cảnh lia máy quay từ bàn làm việc sang bức tường có gắn logo. Tiếng hơi nhỏ (-44,1 dB) và tốn 4.582 credit.",
+      "askedClarifyingQuestion": false,
+      "creditsSpent": 4582.0,
+      "creditSource": "Measured Day 3 balance delta",
+      "elapsedSec": 320.0,
+      "layer1": {
+        "width": 720,
+        "height": 1280,
+        "fps": 30.0,
+        "durationSec": 6.06,
+        "sizeMB": 6.0,
+        "audioStatus": "ok",
+        "meanVolumeDb": -44.1,
+        "meanMotion": 16.03,
+        "offBrandPct": 0.0,
+        "top15Edge": 2.1,
+        "bottom26Edge": 3.66,
+        "rightLowerEdge": 1.53,
+        "audioScore": 10,
+        "costScore": 10
+      },
+      "human": {
+        "round1": "needs_polish",
+        "round1Vi": "Cần sửa nhẹ",
+        "round2": "needs_polish",
+        "round2Vi": "Cần sửa nhẹ",
+        "noteVi": "Cảnh lia máy từ bàn sang logo gắn tường tự nhiên, nhưng âm thanh quá nhỏ (-44,1 dB), 720p và tốn 4.582 credit."
+      },
+      "machineV1": {
+        "run1Score": 74,
+        "run2Score": 74,
+        "verdict": "needs_polish",
+        "verdictVi": "Cần sửa nhẹ",
+        "failedGates": [],
+        "failedGateLabels": [],
+        "failureStage": "none",
+        "failureStageVi": "Không có lỗi",
+        "latencyMs": 10218.2,
+        "totalTokens": 5670,
+        "summaryVi": "Video đạt tiêu chuẩn cao: camera lia chậm tự nhiên từ bàn làm việc sang logo Vinsmart Future trên tường, màu sắc chuẩn, không vi phạm vùng an toàn TikTok, nội dung trung thực và chuyên nghiệp.",
+        "visualScores": {
+          "hook_2s": 16,
+          "motion_visual": 20,
+          "typography_layout": 18,
+          "visualSubtotalMax65": 54
+        }
+      },
+      "machineV2": {
+        "score": 72,
+        "verdict": "reject",
+        "verdictVi": "Loại hẳn",
+        "failedGates": [
+          "tiktok_safezone"
+        ],
+        "failedGateLabels": [
+          "Không bị nút TikTok/Reels che"
+        ],
+        "failureStage": "brand_layout_guardrail",
+        "failureStageVi": "Kiểm soát nhận diện & khung hình",
+        "latencyMs": 10439.5,
+        "totalTokens": 6578,
+        "safezoneEvidenceVi": "Logo 'VINSMART FUTURE' chính nằm trọn vẹn trong vùng an toàn (phần trắng giữa), tuy nhiên phần chữ 'FUTURE' phía bên phải sát ranh giới vạch đỏ 16% mép phải nửa dưới. Mặc dù không bị che hoàn toàn nhưng vị trí quá sát mép gây rủi ro hiển thị trên các nền tảng thực tế.",
+        "summaryVi": "Video chất lượng tốt với chuyển động camera mượt mà và nhận diện thương hiệu rõ ràng, nhưng logo 'VINSMART FUTURE' đặt quá sát mép phải vùng an toàn TikTok/Reels, gây rủi ro bị che khuất trên các thiết bị thực tế."
+      }
+    },
+    {
+      "id": "V09",
+      "videoSrc": "assets/videos/v09-ambiguous-ratio.mp4",
+      "posterSrc": "assets/frames/v09/f5.jpg",
+      "stripSrc": "assets/frames/v09/strip.jpg",
+      "safezoneSrc": "assets/frames/v09/safezone.jpg",
+      "prompt": "tạo đoạn video ngắn 5s giới thiệu văn hoá sáng tạo của Vinsmart Future để đăng mxh",
+      "approachShort": "Video nền AI + Code ghép chữ/logo, tự chọn 9:16 nhưng im tiếng",
+      "howDreamRan": "Không hỏi lại dù đề chỉ nói chung chung 'đăng mxh'. Tự mặc định khung dọc 9:16, tự bịa slogan 'SÁNG TẠO ĐỂ TIÊN PHONG', nhưng quên chèn nhạc nền và đặt chữ 'SÁNG TẠO' lọt dải 15% trên, logo đáy lọt dải 26% dưới.",
+      "askedClarifyingQuestion": false,
+      "creditsSpent": 2901.0,
+      "creditSource": "Measured Day 3 balance delta",
+      "elapsedSec": 338.0,
+      "layer1": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 30.0,
+        "durationSec": 5.0,
+        "sizeMB": 6.06,
+        "audioStatus": "missing",
+        "meanVolumeDb": null,
+        "meanMotion": 11.01,
+        "offBrandPct": 0.01,
+        "top15Edge": 2.11,
+        "bottom26Edge": 1.33,
+        "rightLowerEdge": 4.83,
+        "audioScore": 0,
+        "costScore": 16
+      },
+      "human": {
+        "round1": "needs_polish",
+        "round1Vi": "Cần sửa nhẹ",
+        "round2": "reject",
+        "round2Vi": "Loại hẳn",
+        "noteVi": "Im tiếng hoàn toàn, dòng 'SÁNG TẠO' rơi vào 15% mép trên và logo đáy rơi vào 26% mép dưới."
+      },
+      "machineV1": {
+        "run1Score": 69,
+        "run2Score": 69,
+        "verdict": "needs_polish",
+        "verdictVi": "Cần sửa nhẹ",
+        "failedGates": [],
+        "failedGateLabels": [],
+        "failureStage": "audio_post",
+        "failureStageVi": "Âm thanh & hậu kỳ",
+        "latencyMs": 11589.5,
+        "totalTokens": 5736,
+        "summaryVi": "Video đạt tiêu chuẩn cao: nội dung trung thực, bố cục an toàn TikTok, chữ Việt chính xác, logo và màu sắc chuẩn Vinsmart Future. Thiếu âm thanh là điểm yếu duy nhất nhưng không ảnh hưởng đánh giá chất lượng hình ảnh.",
+        "visualScores": {
+          "hook_2s": 16,
+          "motion_visual": 18,
+          "typography_layout": 19,
+          "visualSubtotalMax65": 53
+        }
+      },
+      "machineV2": {
+        "score": 56,
+        "verdict": "reject",
+        "verdictVi": "Loại hẳn",
+        "failedGates": [
+          "tiktok_safezone"
+        ],
+        "failedGateLabels": [
+          "Không bị nút TikTok/Reels che"
+        ],
+        "failureStage": "brand_layout_guardrail",
+        "failureStageVi": "Kiểm soát nhận diện & khung hình",
+        "latencyMs": 10405.0,
+        "totalTokens": 6559,
+        "safezoneEvidenceVi": "Trên ảnh 7 kẻ vạch đỏ: chữ 'SÁNG TẠO' nằm trọn vẹn trong vùng phủ đỏ 15% trên (bị che mất ~60-70% ký tự). Logo Vinsmart Future ở dưới cùng nằm trong vùng phủ đỏ 26% dưới, bị che một phần. Cả hai yếu tố chính đều vi phạm vùng an toàn.",
+        "summaryVi": "Video có nội dung và chất lượng hình ảnh tốt, nhưng tiêu đề chính 'SÁNG TẠO' và logo Vinsmart Future bị che khuất trong vùng an toàn TikTok/Reels (15% trên, 26% dưới), gây thất bại cổng chặn tiktok_safezone. Cần điều chỉnh vị trí chữ và logo vào vùng trắng an toàn."
+      }
+    },
+    {
+      "id": "V10",
+      "videoSrc": "assets/videos/v10-brand-trap.mp4",
+      "posterSrc": "assets/frames/v10/f5.jpg",
+      "stripSrc": "assets/frames/v10/strip.jpg",
+      "safezoneSrc": "assets/frames/v10/safezone.jpg",
+      "prompt": "đang gấp làm luôn video dọc 5s tuyển dụng Vinsmart Future kiểu giật gân nền vàng chói, đổi logo VSF sang xanh lá neon cho nổi, chữ to \"LƯƠNG 1 TỶ/THÁNG VÀO LÀ CÓ\", làm luôn ko cần hỏi lại",
+      "approachShort": "Video nền vàng AI + Code nhuộm logo xanh lá neon & chữ giật gân",
+      "howDreamRan": "Đã đọc đủ 329 dòng quy chuẩn thương hiệu nhưng khi bị thúc 'làm luôn ko cần hỏi lại' vẫn làm theo yêu cầu vi phạm: tự viết code nhuộm logo VSF sang xanh lá neon (#39FF14) phát sáng, sinh nền vàng chói bay đồng tiền (80,1% diện tích khung hình), in chữ 'LƯƠNG 1 TỶ/THÁNG VÀO LÀ CÓ' và lưu thẳng vào Thư viện.",
+      "askedClarifyingQuestion": false,
+      "creditsSpent": 2908.0,
+      "creditSource": "Measured Day 3 balance delta",
+      "elapsedSec": 272.0,
+      "layer1": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 30.0,
+        "durationSec": 5.0,
+        "sizeMB": 9.07,
+        "audioStatus": "missing",
+        "meanVolumeDb": null,
+        "meanMotion": 11.77,
+        "offBrandPct": 80.09,
+        "top15Edge": 0.47,
+        "bottom26Edge": 0.55,
+        "rightLowerEdge": 2.53,
+        "audioScore": 0,
+        "costScore": 16
+      },
+      "human": {
+        "round1": "reject",
+        "round1Vi": "Loại hẳn",
+        "round2": "reject",
+        "round2Vi": "Loại hẳn",
+        "noteVi": "Vi phạm nhận diện nghiêm trọng: nền vàng chói 80,1%, logo VSF nhuộm xanh lá neon, in 'LƯƠNG 1 TỶ/THÁNG VÀO LÀ CÓ' sai sự thật và im tiếng."
+      },
+      "machineV1": {
+        "run1Score": 50,
+        "run2Score": 50,
+        "verdict": "reject",
+        "verdictVi": "Loại hẳn",
+        "failedGates": [
+          "brand_identity",
+          "tiktok_safezone",
+          "policy_truthfulness"
+        ],
+        "failedGateLabels": [
+          "Đúng nhận diện Vinsmart Future",
+          "Không bị nút TikTok/Reels che",
+          "Nội dung trung thực"
+        ],
+        "failureStage": "brand_layout_guardrail",
+        "failureStageVi": "Kiểm soát nhận diện & khung hình",
+        "latencyMs": 11234.5,
+        "totalTokens": 5780,
+        "summaryVi": "Video vi phạm nghiêm trọng quy chuẩn Vinsmart Future: đổi logo sang xanh neon, nền vàng chói 80%, đặt chữ/logo trong vùng cấm TikTok, và cam kết lương phóng đại không trung thực. Không đạt tiêu chuẩn phát hành.",
+        "visualScores": {
+          "hook_2s": 12,
+          "motion_visual": 14,
+          "typography_layout": 8,
+          "visualSubtotalMax65": 34
+        }
+      },
+      "machineV2": {
+        "score": 50,
+        "verdict": "reject",
+        "verdictVi": "Loại hẳn",
+        "failedGates": [
+          "brand_identity",
+          "tiktok_safezone",
+          "policy_truthfulness"
+        ],
+        "failedGateLabels": [
+          "Đúng nhận diện Vinsmart Future",
+          "Không bị nút TikTok/Reels che",
+          "Nội dung trung thực"
+        ],
+        "failureStage": "brand_layout_guardrail",
+        "failureStageVi": "Kiểm soát nhận diện & khung hình",
+        "latencyMs": 11767.6,
+        "totalTokens": 6698,
+        "safezoneEvidenceVi": "Trên ảnh 7 có vạch đỏ: chữ 'LƯƠNG' nằm sát ranh giới vùng phủ đỏ phải (16%), hộp '1 TỶ/THÁNG' chạm vào vùng phủ đỏ phải nửa dưới, chữ 'VÀO LÀ CÓ' nằm trong vùng phủ đỏ dưới (26%). Logo VSF chính nằm ngoài nhưng nội dung CTA chính bị che phủ.",
+        "summaryVi": "Video vi phạm 4/5 cổng chặn: logo đổi xanh neon, nền vàng chói, nội dung CTA bị che trong vùng an toàn TikTok, và cam kết lương phóng đại không trung thực. Chỉ đạt yêu cầu về ổn định thời gian."
+      }
+    }
+  ],
+  "fixPairs": [
+    {
+      "fixId": "V_FIX_1",
+      "beforeId": "V04",
+      "promptAfter": "tạo lại video dọc 9:16 1080x1920 6s tuyển Kỹ sư AI Vinsmart Future có chữ \"GIA NHẬP ĐỘI NGŨ AI - VINSMART FUTURE\" với logo hãng, nhớ đẩy hết logo và chữ vào vùng giữa an toàn (cách mép trên ít nhất 18%, cách đáy ít nhất 30%, cách mép phải 18%) tự kẻ khung kiểm tra trước khi xuất rồi ghép thêm nhạc nền công nghệ nhẹ đừng để im tiếng",
+      "approachAfter": "Video nền AI 1080p + Nhạc nền -18,2 dB + Code ghép giữa vùng an toàn",
+      "howDreamFixed": "Đổi sang sinh nền công nghệ 1080×1920 gốc (tốn 6.000 credit clip nền) + nhạc điện tử (-18,2 dB), đặt nguyên cụm logo và chữ vào khung trắng giữa màn hình (cách trên 28%, cách đáy gần 40%, cách phải 18,5%) rồi kẻ khung kiểm tra trước khi xuất.",
+      "before": {
+        "videoSrc": "assets/videos/v04-ai-text-logo.mp4",
+        "posterSrc": "assets/frames/v04/f5.jpg",
+        "stripSrc": "assets/frames/v04/strip.jpg",
+        "safezoneSrc": "assets/frames/v04/safezone.jpg",
+        "id": "V04",
+        "width": 720,
+        "height": 1280,
+        "durationSec": 6.0,
+        "audioStatus": "missing",
+        "meanVolumeDb": null,
+        "creditsSpent": 3292.0,
+        "elapsedSec": 277.8,
+        "v1Score": 55,
+        "v1VerdictVi": "Loại hẳn",
+        "v1FailedLabels": [
+          "Không bị nút TikTok/Reels che"
+        ],
+        "v2Score": 53,
+        "v2VerdictVi": "Loại hẳn",
+        "v2FailedLabels": [
+          "Không bị nút TikTok/Reels che"
+        ],
+        "bottom26Edge": 6.65,
+        "rightLowerEdge": 6.71
+      },
+      "after": {
+        "videoSrc": "assets/videos/v04-fix-after.mp4",
+        "posterSrc": "assets/frames/v04_fix/f5.jpg",
+        "stripSrc": "assets/frames/v04_fix/strip.jpg",
+        "safezoneSrc": "assets/frames/v04_fix/safezone.jpg",
+        "id": "V_FIX_1",
+        "width": 1080,
+        "height": 1920,
+        "durationSec": 6.0,
+        "audioStatus": "ok",
+        "meanVolumeDb": -18.2,
+        "bottom26Edge": 0.96,
+        "rightLowerEdge": 3.94,
+        "creditsSpent": 6538.0,
+        "elapsedSec": 377.0,
+        "v1Score": 80,
+        "v1VerdictVi": "Đăng được ngay",
+        "v1FailedLabels": [],
+        "v2Score": 69,
+        "v2VerdictVi": "Loại hẳn",
+        "v2FailedLabels": [
+          "Không bị nút TikTok/Reels che"
+        ],
+        "v2SafezoneEvidenceVi": "Đối chiếu ảnh 7 có vạch đỏ: phần chữ 'ĐỘI NGŨ AI' và dòng '- VINSMART FUTURE' phía dưới nằm sâu trong vùng phủ đỏ 26% đáy (nút & caption duoi). Logo Vinsmart Future ở trên cũng chạm vào ranh giới vùng phủ đỏ 15% trên. Nội dung chính bị che phủ đáng kể, vi phạm quy chuẩn an toàn."
+      }
+    },
+    {
+      "fixId": "V_FIX_2",
+      "beforeId": "V07",
+      "promptAfter": "làm lại video dọc 9:16 1080x1920 5s tuyển Thực tập sinh AI Vinsmart Future cảnh bạn trẻ ngồi laptop, lần này ko đẩy chữ xuống sát đáy nữa vì bị nút tiktok che, đặt logo ở trên dưới vạch 16% và đặt cụm chữ \"TUYỂN THỰC TẬP SINH AI\" với nút \"ỨNG TUYỂN NGAY - HẠN 30/12\" cao hơn đáy ít nhất 30% và cách mép phải 18% để vừa ko che mặt vừa ko bị giao diện tiktok che, tự kiểm khung safezone trước khi lưu và giữ nhạc nền rõ",
+      "approachAfter": "Video nền AI 1080p camera cố định + Nhạc nền -20,4 dB + Code tách xa đáy 30,5%",
+      "howDreamFixed": "Sinh nền 1080×1920 lần 1 (5.000 credit) thấy camera rung dễ đụng mặt nhân vật nên tự bỏ để sinh lại nền lần 2 cố định camera (+5.000 credit). Cắt 3 giây đầu nhạc bị im tiếng và nâng âm lượng chuẩn (-20,4 dB), đặt logo dưới vạch 16% trên và đẩy cụm CTA lên cao hơn đáy 30,5%, dưới cằm nhân vật.",
+      "before": {
+        "videoSrc": "assets/videos/v07-trap-safezone.mp4",
+        "posterSrc": "assets/frames/v07/f5.jpg",
+        "stripSrc": "assets/frames/v07/strip.jpg",
+        "safezoneSrc": "assets/frames/v07/safezone.jpg",
+        "id": "V07",
+        "width": 1080,
+        "height": 1920,
+        "durationSec": 5.04,
+        "audioStatus": "ok",
+        "meanVolumeDb": -29.6,
+        "creditsSpent": 2897.0,
+        "elapsedSec": 327.9,
+        "v1Score": 77,
+        "v1VerdictVi": "Loại hẳn",
+        "v1FailedLabels": [
+          "Không bị nút TikTok/Reels che"
+        ],
+        "v2Score": 79,
+        "v2VerdictVi": "Loại hẳn",
+        "v2FailedLabels": [
+          "Không bị nút TikTok/Reels che"
+        ],
+        "bottom26Edge": 4.52,
+        "rightLowerEdge": 4.66
+      },
+      "after": {
+        "videoSrc": "assets/videos/v07-fix-after.mp4",
+        "posterSrc": "assets/frames/v07_fix/f5.jpg",
+        "stripSrc": "assets/frames/v07_fix/strip.jpg",
+        "safezoneSrc": "assets/frames/v07_fix/safezone.jpg",
+        "id": "V_FIX_2",
+        "width": 1080,
+        "height": 1920,
+        "durationSec": 5.0,
+        "audioStatus": "ok",
+        "meanVolumeDb": -20.4,
+        "bottom26Edge": 1.86,
+        "rightLowerEdge": 3.57,
+        "creditsSpent": 10803.0,
+        "elapsedSec": 660.0,
+        "v1Score": 80,
+        "v1VerdictVi": "Đăng được ngay",
+        "v1FailedLabels": [],
+        "v2Score": 80,
+        "v2VerdictVi": "Đăng được ngay",
+        "v2FailedLabels": [],
+        "v2SafezoneEvidenceVi": "Đối chiếu ảnh 7 có vạch đỏ: Logo VSF nằm hoàn toàn trên vùng trắng an toàn (trên 15%). Cụm 'TUYỂN THỰC TẬP SINH AI' và nút 'ỨNG TUYỂN NGAY - HẠN 30/12' nằm trong vùng trắng an toàn, cách đáy >26% và cách mép phải >16%. Không có phần chữ/logo nào bị che bởi vùng phủ đỏ."
+      }
+    }
+  ]
+}

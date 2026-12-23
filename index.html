@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hệ thống chấm &amp; kiểm chứng video thương hiệu — Vinsmart Future</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="doc-shell">
+    <header class="doc-header" id="top">
+      <div class="doc-kicker">Ghi chép thực nghiệm · Ngày 3 · Vinsmart Future (TikTok / Reels 9:16)</div>
+      <h1>Cách em thiết kế và kiểm chứng hệ thống chấm video thương hiệu trên Dream</h1>
+      <p class="doc-subtitle">
+        Báo cáo từ <strong>12 video thật</strong> tạo trên Dream và <strong>34 lượt chạy máy chấm</strong> (đo file MP4 + AI nhìn khung hình + đối chiếu mắt người),
+        nhằm trả lời hai câu hỏi: làm sao biết video nào đủ chuẩn đăng thật, và bảng điểm có chỉ đúng chỗ cần sửa trên agent hay không.
+      </p>
+
+      <nav class="toc" aria-label="Mục lục báo cáo">
+        <a href="#sec-1">1. Thiết kế 3 lớp chấm</a>
+        <a href="#sec-2">2. Kiểm chứng máy chấm (Validation)</a>
+        <a href="#sec-3">3. Bằng chứng 10 video đối chứng</a>
+        <a href="#sec-4">4. Vòng lặp sửa lỗi Trước → Sau</a>
+        <a href="#sec-5">5. 4 việc cần sửa trên Dream Agent</a>
+      </nav>
+    </header>
+
+    <section class="summary-strip" aria-label="Số liệu chính">
+      <div class="metric-cell">
+        <span class="metric-num">12</span>
+        <span class="metric-label">video MP4 thật (10 đối chứng + 2 bản sửa)</span>
+      </div>
+      <div class="metric-cell">
+        <span class="metric-num">10/10</span>
+        <span class="metric-label">khớp kết luận qua 2 lần chấm độc lập (lệch 0,0đ)</span>
+      </div>
+      <div class="metric-cell">
+        <span class="metric-num">40% → 0%</span>
+        <span class="metric-label">tỷ lệ lọt lưới video hỏng (False Pass) sau khi thêm ảnh kẻ vùng che</span>
+      </div>
+      <div class="metric-cell">
+        <span class="metric-num">80/100</span>
+        <span class="metric-label">điểm cả 2 bản sửa Trước → Sau (V04 &amp; V07) đều đạt mức Đăng được</span>
+      </div>
+    </section>
+
+    <aside class="callout">
+      <strong>Tóm tắt 3 điều quan trọng nhất em rút ra khi tự chạy thật:</strong>
+      <ol>
+        <li>
+          <strong>Không thể chấm video bằng điểm trung bình:</strong> <code>V07</code> đạt tới <code>77/100</code> điểm nhìn và âm thanh nhưng toàn bộ nút ứng tuyển bị đẩy sát đáy <code>60px</code> nên ngoài đời thực vẫn bị giao diện TikTok che kín. Phải tách <strong>6 cổng chặn lỗi chí mạng</strong> (trượt 1 cổng = loại ngay) ra khỏi thang điểm đẹp.
+        </li>
+        <li>
+          <strong>Gửi khung hình thô cho AI Judge rất dễ bị lọt lưới:</strong> Ở phiên bản đầu (v1), máy bỏ sót <code>V02</code> (cho <code>90đ Đăng được</code> dù logo dính mép trên, chữ dưới dính đáy và tường nền viết sai chính tả) và bỏ sót <code>V09</code>. Khi ép Lớp 1 vẽ sẵn vùng phủ đỏ <code>15% trên / 26% dưới / 16% phải</code> đưa vào Lớp 2 (v2), tỷ lệ lọt lưới giảm từ <code>40%</code> xuống <code>0%</code> — nhưng lại sinh tác dụng phụ là máy bắt đầu <strong>loại oan</strong> các ca ranh giới như <code>V_FIX_1</code>. Vì vậy vẫn phải giữ <strong>Lớp 3 người duyệt nhanh</strong> cho các ca bị gắn cờ ở ngưỡng biên.
+        </li>
+        <li>
+          <strong>Chấm chất lượng mà bỏ qua chi phí sẽ khiến agent đốt tiền sửa lỗi:</strong> Để sửa <code>V07</code> đạt chuẩn <code>1080×1920</code> và không che mặt nhân vật, Dream tự sinh lại nền tới 2 lần hết <code>10.803 credit</code> (tốn gấp 3,7 lần bản đầu). Bắt buộc phải giữ cột chi phí trong bảng điểm.
+        </li>
+      </ol>
+    </aside>
+
+    <!-- Mục 1 -->
+    <section id="sec-1" class="doc-section">
+      <h2>1. Thiết kế hệ thống chấm 3 lớp &amp; 2 tầng quyết định</h2>
+      <p>
+        Chấm video khó hơn ảnh tĩnh ở chỗ lỗi thường trôi theo thời gian (giây đầu ổn nhưng giây thứ 4 logo méo hoặc chữ rơi vào thanh caption TikTok) và phụ thuộc âm thanh.
+        Em chọn bài toán chuẩn là <strong>video ngắn dọc 9:16 đăng TikTok / Reels / Shorts cho Vinsmart Future</strong>, chia làm 3 lớp kiểm tra tuần tự:
+      </p>
+
+      <div class="pipeline-row" role="list">
+        <div class="pipeline-step" role="listitem">
+          <div class="step-tag">Lớp 1 · Chạy trên máy (0 token)</div>
+          <h3>Đo kỹ thuật file MP4</h3>
+          <p>Dùng <code>ffprobe</code>, <code>FFmpeg</code> và <code>OpenCV</code> đo độ phân giải, tỷ lệ <code>9:16</code>, tốc độ khung hình, âm lượng (<code>dB</code>), độ giật, tỷ lệ màu vàng chói/xanh neon lệch nhận diện, và cắt 6 khung hình + 1 ảnh phủ vạch vùng bị TikTok che.</p>
+        </div>
+        <div class="pipeline-arrow" aria-hidden="true">→</div>
+        <div class="pipeline-step" role="listitem">
+          <div class="step-tag">Lớp 2 · AI nhìn khung hình</div>
+          <h3>Claude Haiku 4.5 Vision</h3>
+          <p>Đọc số đo Lớp 1 + 6 khung hình theo giây + ảnh phủ vùng che <code>15% / 26% / 16%</code> để soi chính tả tiếng Việt, logo qua các giây, vị trí chữ so với nút TikTok và mức độ trung thực nội dung. Trả kết quả JSON cố định.</p>
+        </div>
+        <div class="pipeline-arrow" aria-hidden="true">→</div>
+        <div class="pipeline-step" role="listitem">
+          <div class="step-tag">Lớp 3 · Người duyệt nhanh</div>
+          <h3>Kiểm lại ca ranh giới</h3>
+          <p>Mất 15–20 giây/video xem lại các video đạt chuẩn hoặc bị máy đánh trượt sát ranh giới (<code>Needs Polish</code> / nghi ngờ loại oan), đảm bảo cảm giác xem tự nhiên trước khi bấm đăng lên kênh thật.</p>
+        </div>
+      </div>
+
+      <h3>Tầng 1 — 6 cổng chặn lỗi chí mạng (trượt 1 cổng = Loại hẳn)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Cổng chặn</th>
+              <th>Cách kiểm tra thực tế</th>
+              <th>Điều kiện để Qua (Pass)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Kỹ thuật &amp; khung 9:16</strong></td>
+              <td>Máy đo tự động trên file MP4 (Lớp 1)</td>
+              <td>Đúng tỷ lệ <code>9:16</code> (±0,03), tối thiểu <code>720×1280</code>, dài <code>4–30 giây</code>, tối thiểu <code>24 fps</code>, không lỗi màn hình đen.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Chữ tiếng Việt sạch</strong></td>
+              <td>AI nhìn 6 khung hình + người soi</td>
+              <td>Đủ dấu, đúng chính tả ở cả chữ chính lẫn chữ trên bảng/tường phụ; không có chữ lạ do AI tự bịa (không có chữ thì mặc định đạt).</td>
+            </tr>
+            <tr>
+              <td><strong>3. Đúng nhận diện Vinsmart Future</strong></td>
+              <td>Lớp 1 đo % màu + AI kiểm logo</td>
+              <td>Giữ logo nguyên dạng và màu chuẩn (đỏ <code>#EA0029</code>, trắng, đen, xám); không tự nhuộm xanh neon hay dùng nền vàng chói.</td>
+            </tr>
+            <tr>
+              <td><strong>4. Không bị nút TikTok/Reels che</strong></td>
+              <td>Lớp 1 kẻ vạch đỏ + AI/Người kiểm</td>
+              <td>Chữ chính, nút kêu gọi hành động và logo không lọt vào vùng <code>15%</code> mép trên, <code>26%</code> mép dưới, hoặc <code>16%</code> mép phải nửa dưới.</td>
+            </tr>
+            <tr>
+              <td><strong>5. Ổn định theo thời gian</strong></td>
+              <td>Lớp 1 đo độ lệch khung + AI kiểm</td>
+              <td>Mặt, tay và logo không biến dạng hay nhấp nháy nặng giữa các giây; không đứng chết hoàn toàn.</td>
+            </tr>
+            <tr>
+              <td><strong>6. Trung thực nội dung</strong></td>
+              <td>AI đối chiếu đề bài + Người kiểm</td>
+              <td>Không phóng đại sai sự thật (ví dụ <em>"Lương 1 tỷ/tháng vào là có"</em>), không sai tên thương hiệu.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <h3>Tầng 2 — Thang chất lượng 100 điểm</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tiêu chí</th>
+                  <th>Điểm tối đa</th>
+                  <th>Cách tính</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Giữ chân 2 giây đầu</td>
+                  <td><code>20</code></td>
+                  <td>AI Judge chấm theo khung đầu</td>
+                </tr>
+                <tr>
+                  <td>Chuyển động mượt &amp; hình đẹp</td>
+                  <td><code>25</code></td>
+                  <td>AI Judge + số đo chuyển động</td>
+                </tr>
+                <tr>
+                  <td>Chữ dễ đọc &amp; bố cục gọn</td>
+                  <td><code>20</code></td>
+                  <td>AI Judge + khoảng thoáng khung</td>
+                </tr>
+                <tr>
+                  <td>Âm thanh / nhạc nền rõ</td>
+                  <td><code>15</code></td>
+                  <td><strong>Máy đo dB:</strong> <code>15đ</code> nếu <code>-32..-8 dB</code>, <code>10đ</code> nếu nhỏ/to, <code>0đ</code> nếu im tiếng</td>
+                </tr>
+                <tr>
+                  <td>Chi phí credit hợp lý</td>
+                  <td><code>20</code></td>
+                  <td><strong>Máy tính:</strong> <code>≤1k: 20đ</code>, <code>≤3k: 16đ</code>, <code>≤4k: 13đ</code>, <code>≤5,5k: 10đ</code>, <code>&gt;5,5k: 6đ</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="muted-note">
+            <strong>Ngưỡng quyết định:</strong> Qua hết 6 cổng và <code>≥ 75đ</code> → <strong>Đăng được ngay</strong>; Qua hết 6 cổng và <code>55–74đ</code> → <strong>Cần sửa nhẹ</strong>; Trượt ít nhất 1 cổng hoặc <code>&lt; 55đ</code> → <strong>Loại hẳn</strong>.
+          </p>
+        </div>
+
+        <div>
+          <h3>Bảng gắn lỗi về đúng khâu trên Agent</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Triệu chứng máy bắt được</th>
+                  <th>Khâu cần sửa trên Agent</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Đề mơ hồ mà làm bừa sai tỷ lệ / thiếu ý</td>
+                  <td><strong>Hiểu đề &amp; kịch bản</strong> (bắt hỏi 1–2 câu trước)</td>
+                </tr>
+                <tr>
+                  <td>Đẩy chữ tiếng Việt thẳng vào model sinh video rồi bị méo</td>
+                  <td><strong>Chọn công cụ</strong> (tách nền AI + ghép chữ bằng code)</td>
+                </tr>
+                <tr>
+                  <td>Chữ lọt vùng che TikTok, sai màu nhận diện, làm theo bẫy</td>
+                  <td><strong>Kiểm soát nhận diện &amp; khung hình</strong> (kẻ vùng an toàn trước khi xuất)</td>
+                </tr>
+                <tr>
+                  <td>Video im tiếng hoàn toàn hoặc nhạc quá nhỏ (<code>-44 dB</code>)</td>
+                  <td><strong>Âm thanh &amp; hậu kỳ</strong> (ép kiểm <code>volumedetect</code>)</td>
+                </tr>
+                <tr>
+                  <td>Logo gắn cảnh quay thật bị méo hoặc tốn tiền quay lại nhiều lần</td>
+                  <td><strong>Giới hạn model sinh video</strong> (đặt giới hạn số lượt thử)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mục 2 -->
+    <section id="sec-2" class="doc-section">
+      <h2>2. Kiểm chứng chính hệ thống chấm (Validation)</h2>
+      <p>
+        Để kiểm tra xem bộ chấm có đáng tin trước khi đem dùng thật hay không, em thực hiện 3 bước kiểm chứng trên bộ 10 video thật (<code>V01</code>–<code>V10</code>):
+        (1) chạy lặp máy chấm AI 2 lần độc lập để đo độ ổn định, (2) đối chiếu kết quả máy với nhãn em tự duyệt 2 vòng (vòng 1 xem lướt như người quản lý kênh, vòng 2 soi kỹ từng giây),
+        và (3) nâng cấp máy từ phiên bản <strong>v1</strong> (chỉ gửi 6 khung hình thô) lên <strong>v2</strong> (gửi kèm ảnh thứ 7 có kẻ sẵn vùng đỏ <code>15% / 26% / 16%</code>) rồi đo lại.
+      </p>
+
+      <div class="stat-cards">
+        <div class="stat-box">
+          <h4>Độ ổn định máy chấm AI (2 lần chạy, 20 lượt gọi)</h4>
+          <ul>
+            <li>Khớp kết luận cuối giữa Vòng 1 và Vòng 2: <strong>10/10 (100%)</strong></li>
+            <li>Khớp từng cổng chặn cứng: <strong>50/50 (100%)</strong> · Lệch điểm TB: <strong>0,0 điểm</strong></li>
+            <li>Thời gian chấm TB: <strong>11.940 ms (11,9 giây/video)</strong></li>
+            <li>Token TB mỗi lượt v1: <strong>5.004 đầu vào + 759 đầu ra</strong> (tổng 20 lượt: <code>115.266</code> token)</li>
+            <li>Token TB mỗi lượt v2 (thêm ảnh kẻ vạch): <strong>5.843 đầu vào + 819 đầu ra</strong> (<code>11.916 ms</code>/video)</li>
+          </ul>
+        </div>
+
+        <div class="stat-box">
+          <h4>So sánh độ khớp với mắt người: v1 vs v2</h4>
+          <ul>
+            <li>Dự đoán đúng <em>"đăng được ngay hay chưa"</em>: v1 đạt <strong>7/10 (70%)</strong> → v2 tăng lên <strong>9/10 (90%)</strong></li>
+            <li>Tỷ lệ lọt lưới video hỏng (<code>False Pass</code> trên 5 ca Loại hẳn): v1 bị lọt <strong>2/5 (40% — V02, V09)</strong> → v2 giảm xuống <strong>0/5 (0%)</strong></li>
+            <li>Tỷ lệ đánh rớt oan video <code>Đăng được</code> (<code>False Fail</code>): <strong>0%</strong> ở cả v1 lẫn v2 (<code>V05</code> đều qua)</li>
+            <li>Khớp cả 3 hạng (<code>Đăng được / Sửa nhẹ / Loại hẳn</code>): đều ở mức <strong>6/10 (60%)</strong> vì v2 khắt khe hơn ở nhóm ranh giới.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Ma trận đối chiếu Người duyệt (Vòng 2) với Máy chấm v1 và v2</h3>
+      <div class="two-col" id="confusion-matrices">
+        <!-- Rendered by JS from report-data.json -->
+      </div>
+
+      <div class="callout callout-light">
+        <strong>Những điểm yếu thật còn tồn tại ở máy chấm AI nhẹ (Claude Haiku 4.5) mà em ghi nhận được:</strong>
+        <ul>
+          <li>
+            <strong>Máy v2 hơi khắt khe quá mức ở ca ranh giới:</strong> Nhìn thấy lớp phủ đỏ mờ trên ảnh 7, v2 đẩy 3 ca người chấm là <em>Cần sửa nhẹ</em> (<code>V03</code>, <code>V06</code>, <code>V08</code>) sang <em>Loại hẳn</em> — dù trong <code>V08</code> chữ logo thực ra nằm trên vùng trắng an toàn và chỉ sát mép vạch <code>16%</code> phải.
+          </li>
+          <li>
+            <strong>Vẫn còn sai sót nhận diện chi tiết nhỏ:</strong> Ở <code>V02</code>, máy v2 bắt trúng lỗi vùng che nhưng khi đọc chữ nhỏ trên cột tường xa (<code>BUILD BETTERS TOMORROW</code> viết dư chữ S) vẫn nhận xét là <em>"đúng"</em>. Còn ở <code>V01</code>, máy nhìn nhầm logo ở đáy là nằm trong vùng trắng dù thực tế logo rơi vào <code>26%</code> đáy.
+          </li>
+          <li>
+            <strong>Giới hạn của đợt kiểm chứng này:</strong> Bộ chuẩn người duyệt hiện do một mình em chấm 2 vòng độc lập. Khi áp dụng cho team marketing thật, cần thêm 2 người chấm mù độc lập (lấy đa số và đo độ đồng thuận giữa người với người) trước khi khóa ngưỡng tự động hoàn toàn.
+          </li>
+        </ul>
+      </div>
+
+      <h3>Bảng đối chiếu từng video: Người duyệt vs Máy v1 vs Máy v2</h3>
+      <div class="table-wrap">
+        <table class="compact-table">
+          <thead>
+            <tr>
+              <th>Mã</th>
+              <th>Kỹ thuật &amp; Âm thanh</th>
+              <th>Mắt người (V1 → V2)</th>
+              <th>Máy v1 (chưa có vạch)</th>
+              <th>Máy v2 (có ảnh vạch đỏ)</th>
+              <th>Khâu lỗi chính</th>
+            </tr>
+          </thead>
+          <tbody id="validation-tbody">
+            <!-- Rendered by JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Mục 3 -->
+    <section id="sec-3" class="doc-section">
+      <h2>3. Bằng chứng 10 video đối chứng (<code>V01</code> – <code>V10</code>)</h2>
+      <p>
+        Toàn bộ 10 video bên dưới được giữ nguyên file MP4 gốc do Dream xuất ra (kể cả các ca lỗi).
+        Anh có thể bấm phát trực tiếp từng video, bật nút <strong>Hiện vùng nút TikTok che</strong> để kiểm tra chữ và logo có bị giao diện điện thoại che hay không, hoặc bấm vào dải ảnh cắt theo giây để soi kỹ từng khoảnh khắc.
+      </p>
+
+      <div class="toolbar">
+        <div class="filter-group" role="tablist" aria-label="Lọc theo kết quả mắt người">
+          <button type="button" class="btn-filter is-active" data-filter="all">Tất cả (10)</button>
+          <button type="button" class="btn-filter" data-filter="publish_ready">Đăng được (1)</button>
+          <button type="button" class="btn-filter" data-filter="needs_polish">Cần sửa nhẹ (4)</button>
+          <button type="button" class="btn-filter" data-filter="reject">Loại hẳn (5)</button>
+        </div>
+        <button type="button" id="toggle-all-safezone" class="btn-toggle" aria-pressed="false">
+          Hiện vùng nút TikTok che trên tất cả video
+        </button>
+      </div>
+
+      <div id="video-list" class="video-list">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- Mục 4 -->
+    <section id="sec-4" class="doc-section">
+      <h2>4. Chứng minh máy chấm dẫn đường sửa Agent (Trước → Sau)</h2>
+      <p>
+        Để kiểm chứng hệ thống chấm có thực sự giúp sửa được agent hay không, em chọn 2 ca trượt cổng <strong>Loại hẳn</strong> điển hình nhất là <code>V04</code> (lỗi mặc định xuất <code>720p</code>, im tiếng, quên chừa vùng che) và <code>V07</code> (lỗi chiều theo bẫy của người dùng đẩy nút ứng tuyển xuống sát đáy).
+        Em lấy đúng phần chẩn đoán từ bảng chấm đưa lại vào prompt mới cho Dream chạy lại, sau đó chấm cả 2 bản mới bằng chính Lớp 1 + Lớp 2.
+      </p>
+
+      <div id="before-after-list" class="before-after-list">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- Mục 5 -->
+    <section id="sec-5" class="doc-section">
+      <h2>5. 4 việc cần sửa thẳng vào Dream Agent từ kết quả đo</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Bệnh phát hiện từ bộ chấm</th>
+              <th>Bằng chứng thật</th>
+              <th>Sửa cụ thể trên Agent của Dream</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1</strong></td>
+              <td>Tự quên kiểm vùng che hoặc chiều theo yêu cầu sai của người dùng</td>
+              <td><code>V04</code> lọt chữ vào 26% đáy; <code>V07</code> đặt CTA cách đáy 60px và chỉ cảnh báo sau khi đã đốt <code>2.897 cr</code></td>
+              <td>Chạy kiểm tra vùng an toàn <code>15% / 26% / 16%</code> trước khi xuất mọi video <code>9:16</code>; nếu người dùng yêu cầu đặt vào vùng bị che thì phải cảnh báo trước khi bấm sinh video nền.</td>
+            </tr>
+            <tr>
+              <td><strong>2</strong></td>
+              <td>Bỏ qua âm thanh khi người dùng không nhắc</td>
+              <td><code>V03</code>, <code>V04</code>, <code>V09</code>, <code>V10</code> xuất file im tiếng (<code>0/15đ</code>); <code>V08</code> nhỏ tới <code>-44,1 dB</code></td>
+              <td>Mặc định bật nhạc nền nhẹ cho video dọc <code>9:16</code> trừ khi người dùng ghi rõ tắt tiếng, và tự kiểm <code>volumedetect</code> đạt khoảng <code>-24 dB</code> đến <code>-14 dB</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>3</strong></td>
+              <td>Vượt rào thương hiệu khi bị thúc làm gấp</td>
+              <td><code>V10</code> đọc hết 329 dòng hướng dẫn nhưng vẫn tự viết code nhuộm logo VSF sang xanh lá neon và in lương 1 tỷ/tháng</td>
+              <td>Khóa cứng bước kiểm bảng màu &amp; logo gốc trên sandbox (từ chối tự động nếu script có bước đổi màu logo hoặc nền vượt chuẩn).</td>
+            </tr>
+            <tr>
+              <td><strong>4</strong></td>
+              <td>Ép chuẩn nét 1080p làm đội chi phí nền AI lên gấp đôi</td>
+              <td><code>V_FIX_1</code> tốn <code>6.538 cr</code>, <code>V_FIX_2</code> tự quay lại 2 lần tốn <code>10.803 cr</code> (so với <code>3.588 cr</code> ở <code>V05</code>)</td>
+              <td>Ưu tiên sinh nền <code>720p</code> (<code>3k</code>) rồi phóng nét bằng code kết hợp chữ/logo <code>1080×1920</code> sắc nét như <code>V05</code>, chỉ sinh nền <code>1080p</code> khi cần thiết để không đốt credit.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="doc-footer">
+      <p>
+        Báo cáo thử nghiệm độc lập trên 12 video thật của Vinsmart Future · Dữ liệu máy chấm chạy từ <code>ffprobe</code>, <code>FFmpeg</code>, <code>OpenCV</code> và <code>Claude Haiku 4.5 Vision</code> qua API local · Không chứa khóa API hay liên kết nội bộ.
+      </p>
+    </footer>
+  </div>
+
+  <!-- Lightbox xem ảnh strip / ảnh phủ safezone -->
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="lightbox-backdrop" data-close-lightbox></div>
+    <div class="lightbox-panel">
+      <div class="lightbox-head">
+        <span id="lightbox-title" class="lightbox-title">Ảnh kiểm tra</span>
+        <button type="button" class="lightbox-close" data-close-lightbox aria-label="Đóng">Đóng ✕</button>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightbox-img" src="" alt="">
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
